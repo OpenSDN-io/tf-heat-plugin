@@ -233,7 +233,7 @@ class NetworkPolicy(contrail.ContrailResource):
         self.fix_vn_to_fqname(props)
         self.fix_apply_service(props)
         self.fix_mirror_to(props)
-        tenant_id = self.stack.context.tenant_id
+        tenant_id = self.stack.context.project_id
         project_obj = self.vnc_lib().project_read(id=str(uuid.UUID(tenant_id)))
         np_obj = vnc_api.NetworkPolicy(name=self.properties[self.NAME],
                                        parent_obj=project_obj)

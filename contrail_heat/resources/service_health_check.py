@@ -152,7 +152,7 @@ class HeatServiceHealthCheck(contrail.ContrailResource):
 
     @contrail.set_auth_token
     def handle_create(self):
-        tenant_id = self.stack.context.tenant_id
+        tenant_id = self.stack.context.project_id
         project_obj = self.vnc_lib().project_read(id=str(uuid.UUID(tenant_id)))
         try:
             si_obj = self.vnc_lib().service_instance_read(

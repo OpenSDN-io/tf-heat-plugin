@@ -156,7 +156,7 @@ class ContrailLoadbalancer(contrail.ContrailResource):
                 parent_obj = None
 
         if parent_obj is None:
-            tenant_id = self.stack.context.tenant_id
+            tenant_id = self.stack.context.project_id
             parent_obj = self.vnc_lib().project_read(id=str(uuid.UUID(tenant_id)))
 
         if parent_obj is None:

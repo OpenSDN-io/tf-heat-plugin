@@ -120,7 +120,7 @@ class ContrailVirtualNetwork(contrail.ContrailResource):
 
     @contrail.set_auth_token
     def handle_create(self):
-        tenant_id = self.stack.context.tenant_id
+        tenant_id = self.stack.context.project_id
         project_obj = self.vnc_lib().project_read(id=str(uuid.UUID(tenant_id)))
         vn_obj = vnc_api.VirtualNetwork(name=self.properties[self.NAME],
                                         parent_obj=project_obj)

@@ -241,7 +241,7 @@ class HeatServiceInstance(contrail.ContrailResource):
             st_obj = self.vnc_lib().service_template_read(
                 fq_name_str=self.properties[self.SERVICE_TEMPLATE])
 
-        tenant_id = self.stack.context.tenant_id
+        tenant_id = self.stack.context.project_id
         project_obj = self.vnc_lib().project_read(id=str(uuid.UUID(tenant_id)))
         si_obj = vnc_api.ServiceInstance(
             name=self.properties[self.NAME], parent_obj=project_obj)

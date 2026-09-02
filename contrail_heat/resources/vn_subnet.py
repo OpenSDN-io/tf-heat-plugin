@@ -164,7 +164,7 @@ class HeatVnSubnet(contrail.ContrailResource):
             except vnc_api.NoIdError:
                 ipam_obj = self.vnc_lib().network_ipam_read(fq_name_str=ipam)
         else:
-            tenant_id = self.stack.context.tenant_id
+            tenant_id = self.stack.context.project_id
             project_obj = self.vnc_lib().project_read(
                 id=str(uuid.UUID(tenant_id)))
             ipam_fq_name = project_obj.get_fq_name() + ['default-network-ipam']
